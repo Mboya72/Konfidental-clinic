@@ -1009,7 +1009,7 @@ export default function HomeAnimation() {
           </div>
         </section>
 
-        <section
+                        <section
           id="clinic"
           data-cta-theme="light"
           data-nav-active="dark"
@@ -1017,19 +1017,26 @@ export default function HomeAnimation() {
         >
           <div className="parallax-inner px-4 py-16 sm:px-6 md:px-12 md:py-20 lg:px-20">
             <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 xl:flex-row xl:items-center xl:gap-0">
-              <div className="flex w-full shrink-0 items-center justify-center xl:w-auto xl:justify-start">
-                <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-left xl:whitespace-nowrap xl:text-6xl">
+              
+              {/* Heading — On top on mobile, Right on desktop */}
+              <div className="order-1 flex w-full shrink-0 items-center justify-center xl:order-3 xl:w-auto xl:justify-end">
+                <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-right xl:whitespace-nowrap xl:text-6xl">
                   Our Clinic
                 </h2>
               </div>
-              <div className="hidden flex-1 items-center px-5 xl:flex xl:px-8">
+
+              {/* Divider — Hidden on mobile, Middle on desktop */}
+              <div className="order-2 hidden flex-1 items-center px-5 xl:order-2 xl:flex xl:px-8">
                 <div className="h-px flex-1 bg-[#171717]/15" />
                 <span className="mx-4 text-2xl md:text-3xl">✦</span>
                 <div className="h-px flex-1 bg-[#171717]/15" />
               </div>
-              <div className="flex w-full justify-center xl:w-auto">
+
+              {/* Carousel — Bottom on mobile, Left on desktop */}
+              <div className="order-3 flex w-full justify-center xl:order-1 xl:w-auto">
                 <ClinicCarousel />
               </div>
+
             </div>
           </div>
         </section>
