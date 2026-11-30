@@ -6,297 +6,21 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ScrollWipeText from "./ScrollWipeText";
 import MapSection from "./MapSection";
+import { REVIEWS } from "@/data/reviews";
+import { services } from "@/data/services";
+import { TEAM, type TeamMember } from "@/data/team";
+import { clinic } from "@/data/clinic";
 
-type Review = {
-  quote: string;
-  name: string;
-  initials: string;
-  localGuide?: boolean;
-  reviewCount: number;
-  photoCount?: number;
-  timeAgo: string;
+const FOOTER_LINKS = {
+  Services: ["General Dentistry", "Orthodontics", "Dental Implants", "Teeth Whitening", "Dental Hygiene"],
+  Clinic: [
+    { label: "About us", href: "#about" },
+    { label: "Our Services", href: "#services" },
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "Book Appointment", href: "#contact" },
+    { label: "Patient FAQ", href: "#" },
+  ],
 };
-
-const REVIEWS: Review[] = [
-  {
-    quote:
-      "The most painfree root canal done ever. Always serving patients with a smile, Dr Heena is a tooth fairy as my daughter would say it.",
-    name: "Anand Gadhia",
-    initials: "AG",
-    localGuide: true,
-    reviewCount: 16,
-    photoCount: 11,
-    timeAgo: "3 months ago",
-  },
-  {
-    quote:
-      "A wonderful experience with Dr Heena. She has a healing hand and knows how to tackle the condition when it comes to teeth. My all time favourite Dentist in Nairobi.",
-    name: "Shruti Sankpal",
-    initials: "SS",
-    reviewCount: 7,
-    photoCount: 3,
-    timeAgo: "3 years ago",
-  },
-  {
-    quote:
-      "Dr. Heena is an amazing Dentist and an amazing person. She treated my dad's tooth problem and he is very happy with the results. I highly recommend Dr. Heena.",
-    name: "Vaibhav",
-    initials: "V",
-    localGuide: true,
-    reviewCount: 12,
-    photoCount: 10,
-    timeAgo: "3 years ago",
-  },
-  {
-    quote:
-      'Heena has been fantastic. My kids have felt being so at ease with her. Thanks Heena… "Tooth" been told — you are the best ⭐️',
-    name: "Sneha Mashru",
-    initials: "SM",
-    reviewCount: 6,
-    photoCount: 2,
-    timeAgo: "2 years ago",
-  },
-  {
-    quote:
-      "You surely leave the clinic with a smile, very professional, awesome technology.",
-    name: "Thaddeus Bah Masika",
-    initials: "TM",
-    localGuide: true,
-    reviewCount: 16,
-    photoCount: 97,
-    timeAgo: "8 years ago",
-  },
-  {
-    quote:
-      "Thoroughly professional, ultimate in hygiene, sound advice, extremely satisfied with the value for money.",
-    name: "Suresh Kanotra",
-    initials: "SK",
-    reviewCount: 9,
-    timeAgo: "4 years ago",
-  },
-];
-
-const services = [
-  { name: "General Dentistry", image: "/assets/images/general-dentistry.jpg" },
-  { name: "Orthodontics", image: "/assets/images/orthodontics.jpg" },
-  { name: "Dental Implants", image: "/assets/images/implants.jpg" },
-  { name: "Teeth Whitening", image: "/assets/images/whitening.jpg" },
-  { name: "Dental Hygiene", image: "/assets/images/hygiene.jpg" },
-  { name: "Preventive Care", image: "/assets/images/preventive.jpg" },
-  { name: "Pediatric Dentistry", image: "/assets/images/pediatric.jpg" },
-];
-
-type TeamMember = {
-  name: string;
-  role: string;
-  image: string;
-  bio: string;
-  // Extended details for the modal
-  tagline?: string;
-  education?: string[];
-  expertise?: string[];
-  experience?: { period: string; title: string; place: string; detail?: string }[];
-  languages?: string[];
-  courses?: string[];
-  highlights?: string[];
-  contact?: { phone?: string; email?: string };
-};
-
-const TEAM: TeamMember[] = [
-  {
-    name: "Dr. Heena Vaghela",
-    role: "Founder & Chief Dental Surgeon",
-    image: "/assets/images/team/heena.jpg",
-    bio: "B.D.S, Manipal. 12+ years experience. Comprehensive dentistry, endodontics, implants & cosmetic care.",
-    tagline:
-      "Dedicated and highly skilled Dental Surgeon with more than 12 years of experience in providing exceptional oral healthcare services.",
-    education: [
-      "B.D.S — Manipal College of Dental Sciences, Manipal MAHE, Karnataka, India (2002–2007)",
-      "Secondary & Primary — Oshwal Academy, Mombasa",
-    ],
-    expertise: [
-      "Comprehensive dental diagnosis & treatment planning",
-      "Minor oral surgical procedures",
-      "Restorative dentistry (fillings, crowns, bridges)",
-      "Root canal therapy",
-      "Orthodontics",
-      "Implantology",
-      "Periodontal therapy",
-      "Cosmetic dentistry (veneers, teeth whitening)",
-    ],
-    experience: [
-      {
-        period: "Oct 2015 – Present",
-        title: "Owner & Chief Dental Surgeon",
-        place: "Konfidential Clinic, Nairobi",
-      },
-      {
-        period: "Mar 2011 – May 2015",
-        title: "Chief Dental Surgeon",
-        place: "Pandya Memorial Hospital, Mombasa",
-      },
-      {
-        period: "Jan 2009 – Feb 2011",
-        title: "Dental Officer",
-        place: "Coast Provincial General Hospital, Mombasa",
-      },
-      {
-        period: "2012 & 2015",
-        title: "Locum Dentist",
-        place: "Aga Khan Hospital — Mombasa (2012) & Nairobi (Dec 2015 – Jan 2016)",
-      },
-    ],
-    courses: [
-      "Advanced Endodontics — DAC College (Aug 2022)",
-      "Smile Design & Occlusion with Ceramic Indirect Veneers (Jan 2019)",
-      "Alveolar Bone Augmentation for Dental Implants — Dentsply Sirona, South Africa (2019)",
-      "Aesthetic Implant Dentistry — Dentsply Sirona, South Africa (2019)",
-      "Basic Implant Dentistry Course — Dentsply Sirona, South Africa (2019)",
-      "IFZI Dental Implants Course — Nuremberg, Germany (2018)",
-    ],
-    highlights: [
-      "Rotarian — Rotary Club of Nairobi Peponi; served as Club President (2016–2017)",
-      "Treasurer — Kenya Dental Association, Coast Branch (2013–2015)",
-      "Volunteer dentist at Tumaini Children's Home (2013–2015)",
-      "Led numerous free dental camps across Mombasa & Nairobi counties",
-    ],
-    languages: ["English", "Gujarati", "Kiswahili", "Hindi"],
-    contact: {
-      phone: "+254 722 687 947",
-      email: "drheenavaghela@gmail.com",
-    },
-  },
-  {
-    name: "Dr. Mitul Vaghela",
-    role: "Orthodontist",
-    image: "/assets/images/team/mitul.jpg",
-    bio: "MDS Orthodontics & Dentofacial Orthopaedics, Dalian Medical University. Specialising in fixed & removable appliance therapy.",
-    tagline:
-      "Orthodontist specialising in advanced orthodontic treatments to correct dental and facial irregularities, with a focus on precision, patient satisfaction, and multidisciplinary collaboration.",
-    education: [
-      "MDS Orthodontics & Dentofacial Orthopaedics — Dalian Medical University, China (2011–2014)",
-      "B.D.S — Manipal College of Dental Sciences, Manipal, Karnataka, India (2003–2008)",
-    ],
-    expertise: [
-      "Orthodontic diagnosis & treatment planning",
-      "Fixed & removable appliance therapy",
-      "Interceptive & preventive orthodontics",
-      "Clinical precision & attention to detail",
-      "Continuous professional development",
-    ],
-    experience: [
-      {
-        period: "2016 – Present",
-        title: "Orthodontist",
-        place: "Private Dental Practice, Nairobi",
-      },
-      {
-        period: "Jan 2014 – 2016",
-        title: "Rotational Internship (Specialist Recognition)",
-        place: "Ministry of Medical Services, Kenya",
-      },
-      {
-        period: "2009 – 2010",
-        title: "Rotational Internship",
-        place: "Coast Province General Hospital, Mombasa",
-      },
-    ],
-    highlights: [
-      "Participated in Dental & Eye Camps — Rotary Club of Bahari, Mombasa (2015)",
-      "Medical & Dental Check-up Camp — Lions Club of Pwani (2010)",
-      "Port Reitz School for the Physically Disabled — Rotary Club of Bahari (2009)",
-    ],
-    languages: ["English", "Chinese", "Gujarati", "Kiswahili", "Hindi"],
-    contact: {
-      phone: "+254 728 699 740",
-      email: "drmitulvaghela@gmail.com",
-    },
-  },
-  {
-    name: "Dr. Nisha Sapra",
-    role: "Consulting Dental Surgeon",
-    image: "/assets/images/team/nisha.jpg",
-    bio: "Director & Chief Dental Surgeon at Allsmiles Dental Practice. Long-standing clinical collaborator.",
-    tagline:
-      "Experienced dental surgeon and clinical collaborator, bringing restorative and cosmetic dentistry expertise to the Konfidential team.",
-    expertise: [
-      "Restorative dentistry",
-      "Cosmetic dentistry",
-      "Clinical collaboration & case planning",
-    ],
-    languages: ["English", "Kiswahili", "Hindi"],
-  },
-  {
-    name: "Dr. Parvin Singh Jandu",
-    role: "Consulting Dental Surgeon",
-    image: "/assets/images/team/parvin.jpg",
-    bio: "Director & Chief Dental Surgeon at Drs Jandu and Desai Dental Practice. Restorative & surgical expertise.",
-    tagline:
-      "Consulting surgeon with deep restorative and surgical expertise, supporting complex cases at Konfidential.",
-    expertise: [
-      "Restorative dentistry",
-      "Oral surgery",
-      "Complex case management",
-    ],
-    languages: ["English", "Kiswahili", "Hindi", "Punjabi"],
-  },
-  {
-    name: "Sarah Wanjiku",
-    role: "Practice Manager",
-    image: "/assets/images/team/sarah.jpg",
-    bio: "Oversees patient experience, scheduling and clinic operations to keep every visit seamless.",
-    tagline:
-      "Leads day-to-day clinic operations, ensuring every patient's journey — from booking to follow-up — is smooth and welcoming.",
-    expertise: [
-      "Clinic operations",
-      "Patient experience",
-      "Team coordination",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Grace Akinyi",
-    role: "Dental Hygienist",
-    image: "/assets/images/team/grace.jpg",
-    bio: "Preventive care, scaling & polishing, and patient education for lifelong oral health.",
-    tagline:
-      "Focused on preventive care and patient education — helping patients build lifelong oral health habits.",
-    expertise: [
-      "Scaling & polishing",
-      "Preventive care",
-      "Oral health education",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Brian Otieno",
-    role: "Dental Assistant",
-    image: "/assets/images/team/brian.jpg",
-    bio: "Chairside support, sterilisation and patient comfort across all treatment rooms.",
-    tagline:
-      "Provides chairside support across all treatment rooms, ensuring sterility, comfort and smooth procedures.",
-    expertise: [
-      "Chairside assistance",
-      "Sterilisation protocols",
-      "Patient comfort",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Amina Hassan",
-    role: "Front Desk & Patient Care",
-    image: "/assets/images/team/amina.jpg",
-    bio: "First point of contact — welcoming patients and coordinating appointments with care.",
-    tagline:
-      "The first friendly face you'll meet at Konfidential — coordinating appointments and making every patient feel at home.",
-    expertise: [
-      "Patient reception",
-      "Appointment coordination",
-      "Patient care",
-    ],
-    languages: ["English", "Kiswahili", "Somali"],
-  },
-];
 
 function ServicesCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -385,13 +109,6 @@ function ServicesCarousel() {
   );
 }
 
-const clinic = [
-  { name: "Surgery 01", image: "/assets/images/01.jpg" },
-  { name: "Reception", image: "/assets/images/02.jpg" },
-  { name: "Sitting Area", image: "/assets/images/03.jpg" },
-  { name: "Surgery 02", image: "/assets/images/04.jpg" },
-  { name: "Consultation Room", image: "/assets/images/05.webp" },
-];
 
 function ClinicCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -502,15 +219,34 @@ function TeamModal({
   // Close on Escape + lock body scroll while open
   useEffect(() => {
     if (!member) return;
+
+    // 1. Pause ScrollTriggers so GSAP doesn't fight the scroll
+    const triggers = ScrollTrigger.getAll();
+    triggers.forEach((t) => t.disable());
+
+    // 2. Lock body scroll
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    // 3. Close on Escape
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      triggers.forEach((t) => t.enable());
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     };
   }, [member, onClose]);
 
@@ -529,10 +265,15 @@ function TeamModal({
         onClick={onClose}
       />
 
-      {/* Panel */}
+      {/* 
+        Panel: 
+        Added onWheel={(e) => e.stopPropagation()} 
+        to prevent the background from scrolling when the mouse is over the modal.
+      */}
       <div
         className="relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:m-4 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
@@ -554,8 +295,11 @@ function TeamModal({
           </svg>
         </button>
 
-        {/* Scrollable content */}
-        <div className="overflow-y-auto">
+        {/* Scrollable content — make sure overscroll is contained */}
+        <div
+          className="overflow-y-auto"
+          style={{ overscrollBehavior: "contain" }}
+        >
           {/* Header */}
           <div className="flex flex-col items-center gap-5 bg-[#f8f9fa] px-6 pb-8 pt-10 sm:flex-row sm:items-start sm:gap-6 sm:px-10 sm:pt-12">
             <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-4 ring-white sm:h-28 sm:w-28">
@@ -743,6 +487,172 @@ function TeamModal({
   );
 }
 
+function BookAppointmentModal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  // Apply the exact same scroll isolation logic as TeamModal
+  useEffect(() => {
+    if (!open) return;
+
+    const triggers = ScrollTrigger.getAll();
+    triggers.forEach((t) => t.disable());
+
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      triggers.forEach((t) => t.enable());
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Book an appointment"
+    >
+      {/* Backdrop */}
+      <div
+        className="absolute inset-0 bg-[#171717]/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Panel - Includes onWheel stopPropagation to stop background scroll */}
+      <div
+        className="relative z-10 flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:m-4 sm:rounded-3xl"
+        onClick={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+      >
+        {/* Close button */}
+        <button
+          onClick={onClose}
+          aria-label="Close booking form"
+          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#f8f9fa] text-[#171717] shadow-sm ring-1 ring-black/5 transition hover:bg-white hover:scale-105 sm:right-4 sm:top-4"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        {/* Scrollable content */}
+        <div
+          className="overflow-y-auto"
+          style={{ overscrollBehavior: "contain" }}
+        >
+          <div className="px-6 py-10 sm:px-10 sm:py-12">
+            <div className="mb-8 text-center sm:text-left">
+              <div className="mb-2 flex items-center justify-center gap-2 sm:justify-start">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#075874]" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#075874]">
+                  Request a Visit
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-[#171717] sm:text-3xl">
+                Book an Appointment
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#171717]/60">
+                Fill out the form below and our team will get back to you to confirm your appointment.
+              </p>
+            </div>
+
+            <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); onClose(); }}>
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#171717]/70">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="John Doe"
+                  className="w-full rounded-xl border border-[#171717]/10 bg-[#f8f9fa] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#075874] focus:bg-white focus:ring-1 focus:ring-[#075874]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#171717]/70">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="+254 700 000 000"
+                  className="w-full rounded-xl border border-[#171717]/10 bg-[#f8f9fa] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#075874] focus:bg-white focus:ring-1 focus:ring-[#075874]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#171717]/70">
+                  Preferred Date
+                </label>
+                <input
+                  type="date"
+                  required
+                  className="w-full rounded-xl border border-[#171717]/10 bg-[#f8f9fa] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#075874] focus:bg-white focus:ring-1 focus:ring-[#075874]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#171717]/70">
+                  Service Needed
+                </label>
+                <select className="w-full appearance-none rounded-xl border border-[#171717]/10 bg-[#f8f9fa] px-4 py-3 text-sm text-[#171717] outline-none transition-colors focus:border-[#075874] focus:bg-white focus:ring-1 focus:ring-[#075874]">
+                  <option value="">Select a service...</option>
+                  <option value="general">General Dentistry</option>
+                  <option value="ortho">Orthodontics</option>
+                  <option value="implants">Dental Implants</option>
+                  <option value="whitening">Teeth Whitening</option>
+                  <option value="hygiene">Dental Hygiene</option>
+                  <option value="other">Other / Not Sure</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                className="mt-6 w-full rounded-xl bg-[#075874] px-4 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#054a61] focus:outline-none focus:ring-2 focus:ring-[#075874] focus:ring-offset-2"
+              >
+                Submit Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HomeAnimation() {
@@ -817,9 +727,8 @@ export default function HomeAnimation() {
 
     return () => ctx.revert();
   }, []);
-const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
+  const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
   return (
-    
     <main className="relative w-full bg-[#171717]">
       {/* ALL SECTIONS INCLUDING HERO ARE IN THE STACK */}
       <div className="parallax-stack relative z-10">
@@ -1236,18 +1145,18 @@ const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
               <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-7 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-10">
                 {TEAM.map((member, i) => (
                   <div
-  key={i}
-  className="group flex flex-col items-center cursor-pointer"
-  onClick={() => setActiveMember(member)}
-  role="button"
-  tabIndex={0}
-  onKeyDown={(e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      setActiveMember(member);
-    }
-  }}
->
+                    key={i}
+                    className="group flex flex-col items-center cursor-pointer"
+                    onClick={() => setActiveMember(member)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveMember(member);
+                      }
+                    }}
+                  >
                     {/* CIRCULAR PORTRAIT WITH ARROW BUTTON */}
                     <div className="relative mb-3 aspect-square w-full max-w-[140px] sm:max-w-[170px] lg:max-w-[200px]">
                       <div className="relative h-full w-full overflow-hidden rounded-full bg-[#e5e5e5] ring-1 ring-[#171717]/5">
@@ -1258,29 +1167,29 @@ const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
                       </div>
-                      
+
                       {/* Arrow button — opens profile modal */}
-<button
-  onClick={(e) => {
-    e.stopPropagation();
-    setActiveMember(member);
-  }}
-  aria-label={`View ${member.name}'s profile`}
-  className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#075874] shadow-[0_3px_12px_rgba(0,0,0,0.12)] ring-1 ring-[#171717]/5 transition-all duration-300 hover:bg-[#075874] hover:text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#075874] focus:ring-offset-2 sm:h-8 sm:w-8"
->
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-</button>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveMember(member);
+                        }}
+                        aria-label={`View ${member.name}'s profile`}
+                        className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#075874] shadow-[0_3px_12px_rgba(0,0,0,0.12)] ring-1 ring-[#171717]/5 transition-all duration-300 hover:bg-[#075874] hover:text-white hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#075874] focus:ring-offset-2 sm:h-8 sm:w-8"
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </button>
                     </div>
 
                     {/* NAME + ROLE */}
