@@ -56,7 +56,6 @@ body {
   transform: translateY(0);
 }
 
-/* Dark version - Scroll down only */
 .norris-dark .norris-char-inner::before {
   color: #171717;
 }
@@ -132,7 +131,7 @@ body {
 }
 
 /* ========================================
-   APPOINTMENT BUTTON (legacy — kept for safety)
+   APPOINTMENT BUTTON (legacy)
 ======================================== */
 
 .appointment-link,
@@ -259,22 +258,22 @@ body {
 }
 
 /* ========================================
-   OUR SERVICES — CAROUSEL
+   SERVICES — CAROUSEL (scoped)
 ======================================== */
 
-.services-layout {
+.services-layout--carousel {
   min-height: 100%;
 }
 
-.services-heading h2 {
+.services-layout--carousel .services-heading h2 {
   font-family: inherit;
 }
 
-.services-list {
+.services-layout--carousel .services-list {
   perspective: 1000px;
 }
 
-.service-name {
+.services-layout--carousel .service-name {
   will-change: transform, opacity;
   transition:
     transform 1s cubic-bezier(0.22, 1, 0.36, 1),
@@ -282,31 +281,31 @@ body {
 }
 
 @media (max-width: 767px) {
-  .services-layout {
+  .services-layout--carousel {
     flex-direction: column;
     justify-content: center;
     gap: 40px;
   }
-  .services-heading {
+  .services-layout--carousel .services-heading {
     justify-content: center;
   }
-  .services-divider {
+  .services-layout--carousel .services-divider {
     width: 100%;
     flex: none;
   }
-  .services-list {
+  .services-layout--carousel .services-list {
     width: 100%;
     max-width: 350px;
     height: 300px;
   }
-  .service-name {
+  .services-layout--carousel .service-name {
     text-align: center;
     white-space: normal;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-name {
+  .services-layout--carousel .service-name {
     transition: none;
   }
 }
@@ -452,17 +451,13 @@ body {
 .anime-text-container {
   position: relative;
   width: 100%;
-  min-height: 100svh;
   padding: 2rem 0;
-  display: flex;
-  align-items: center;
-  overflow: visible;
+  overflow: clip;
   box-sizing: border-box;
 }
 
 .anime-text-container .copy-container {
   width: 100%;
-  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -541,10 +536,6 @@ body {
 }
 
 @media (max-width: 1000px) {
-  .anime-text-container,
-  .anime-text-container .copy-container {
-    min-height: 100svh;
-  }
   .anime-text p {
     font-size: 1.1rem;
     line-height: 1.7;
@@ -561,10 +552,6 @@ body {
 }
 
 @media (max-width: 600px) {
-  .anime-text-container,
-  .anime-text-container .copy-container {
-    min-height: 100svh;
-  }
   .anime-text-container {
     padding: 1.5rem 0;
   }
@@ -585,9 +572,9 @@ body {
   pointer-events: none;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1024px) {
   .scroll-delay {
-    height: 90vh;
+    height: 80svh;
   }
 }
 
@@ -597,7 +584,7 @@ body {
 
 .hero-zoom {
   width: 100%;
-  height: 100vh;
+  height: 100svh;
 }
 
 /* ========================================
@@ -613,9 +600,35 @@ body {
   position: sticky;
   top: 0;
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
+  height: 100svh;
+  overflow: clip;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Content-bearing panels — grow to fit, never clip their content.
+   `overflow: clip` (not visible) prevents children from bleeding
+   outside the section AND doesn't create a scroll container. */
+.panel-about,
+.panel-clinic,
+.panel-team,
+.panel-services,
+.panel-testimonials,
+.panel-map {
+  height: auto;
+  max-height: none;
+  overflow: clip;
+  clip-path: none;
+}
+
+@supports not (overflow: clip) {
+  .panel-about,
+  .panel-clinic,
+  .panel-team,
+  .panel-services,
+  .panel-testimonials,
+  .panel-map {
+    overflow: hidden;
+  }
 }
 
 .parallax-inner {
@@ -635,7 +648,7 @@ body {
 .panel-testimonials { z-index: 30; background-color: #ffffff; }
 .panel-map          { z-index: 40; background-color: #f0f2f5; }
 
-/* ---- Services spotlight ---- */
+/* ---- Services spotlight (scoped, not carousel) ---- */
 .services-layout {
   --pin-top: 10rem;
   display: grid;
@@ -714,7 +727,8 @@ body {
   font-size: 1.25rem;
 }
 
-@media (max-width: 768px) {
+/* Raised from 768 → 1024 so tablets also get the single-column layout */
+@media (max-width: 1024px) {
   .services-layout {
     --pin-top: 5rem;
     grid-template-columns: 1fr;
@@ -726,7 +740,7 @@ body {
     order: -1;
   }
   .services-card {
-    height: 200px;
+    height: 220px;
   }
 }
 
@@ -835,8 +849,6 @@ body {
     0 0 0.05em 0.1em inset rgba(255, 255, 255, 0.5),
     0 0 0 0 rgba(255, 255, 255, 1);
 }
-
-/* -------- BUTTON LABEL -------- */
 
 .liquid-btn > span {
   position: relative;
@@ -1018,7 +1030,6 @@ body {
   opacity: 0.75;
 }
 
-/* Fallback for browsers without @property (Safari/Firefox) */
 @supports not (background: paint(x)) {
   .liquid-btn::after {
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.1)),
@@ -1031,7 +1042,7 @@ body {
 }
 
 /* ========================================
-   ADAPTIVE NAVBAR (reads data-nav-active)
+   ADAPTIVE NAVBAR
 ======================================== */
 
 .site-nav {
@@ -1040,7 +1051,6 @@ body {
     background-color 400ms var(--anim--hover-ease, 400ms ease);
 }
 
-/* Brand text color */
 .site-brand {
   color: #171717;
   transition: color 400ms var(--anim--hover-ease, 400ms ease);
@@ -1054,7 +1064,6 @@ body {
   color: #171717;
 }
 
-/* Nav link colors — override Norris pseudo-element colors per theme */
 [data-nav-active="dark"] .nav-norris .norris-char-inner::before,
 [data-nav-active="dark"] .nav-norris .norris-char-inner::after {
   color: #ffffff;
@@ -1071,39 +1080,6 @@ body {
 
 [data-nav-active="light"] .nav-norris:hover .norris-char-inner::after {
   color: var(--norris-secondary);
-}
-
-/* ========================================
-   NORRIS INSIDE LIQUID BUTTON — FIX
-   ======================================== */
-
-/* 1) Kill Norris's own transform behavior inside the liquid button. */
-.liquid-btn .norris-char-inner::before,
-.liquid-btn .norris-char-inner::after {
-  transform: none !important;
-  transition: color 400ms var(--anim--hover-ease, 400ms ease) !important;
-}
-
-/* 2) Make the pseudo-elements inherit the span's color (CTA theme). */
-[data-cta-active="dark"] .liquid-btn .norris-char-inner::before,
-[data-cta-active="dark"] .liquid-btn .norris-char-inner::after {
-  color: #ffffff !important;
-}
-
-[data-cta-active="light"] .liquid-btn .norris-char-inner::before,
-[data-cta-active="light"] .liquid-btn .norris-char-inner::after {
-  color: #171717 !important;
-}
-
-/* 3) Hide the "after" layer entirely — no char-slide inside the button. */
-.liquid-btn .norris-char-inner::after {
-  opacity: 0 !important;
-}
-
-/* 4) Disable the hover-slide on the parent. */
-.liquid-btn:hover .norris-char-inner::before,
-.liquid-btn:hover .norris-char-inner::after {
-  transform: none !important;
 }
 
 /* ========================================
@@ -1130,7 +1106,6 @@ body {
   border-radius: 999vw;
 }
 
-/* Override the default padding on the span for a square icon button */
 .liquid-btn--icon > span {
   padding: 0;
   display: flex;
@@ -1145,16 +1120,13 @@ body {
   width: 1.5rem;
   height: 1.5rem;
   color: currentColor;
-  transition:
-    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Wobble on hover */
 .liquid-btn-wrap:hover .liquid-btn-icon {
   transform: rotate(-12deg) scale(1.1);
 }
 
-/* Theme color — inherit via currentColor */
 [data-cta-active="dark"] .liquid-btn--icon > span {
   color: #ffffff;
 }
@@ -1214,26 +1186,71 @@ dialog.booking-drawer::backdrop {
 }
 
 /* ========================================
-   MOBILE PANEL OVERRIDES
+   MAP CONTAINER — explicit height
 ======================================== */
 
-@media (max-width: 767px) {
+.panel-map .map-container,
+.panel-map [id*="map"] {
+  height: clamp(320px, 60vh, 640px);
+  min-height: 320px;
+}
+
+/* ========================================
+   TABLET + MOBILE OVERRIDES
+   (raised to 1024 so tablet = small monitor)
+======================================== */
+
+@media (max-width: 1024px) {
   .panel-about,
+  .panel-clinic,
   .panel-team,
+  .panel-services,
   .panel-testimonials,
   .panel-map {
     position: relative !important;
+    top: auto !important;
     height: auto !important;
-    overflow: visible !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: clip !important;
+    clip-path: none !important;
   }
+
+  @supports not (overflow: clip) {
+    .panel-about,
+    .panel-clinic,
+    .panel-team,
+    .panel-services,
+    .panel-testimonials,
+    .panel-map {
+      overflow: hidden !important;
+    }
+  }
+
   .panel-about .parallax-inner,
+  .panel-clinic .parallax-inner,
   .panel-team .parallax-inner,
+  .panel-services .parallax-inner,
   .panel-testimonials .parallax-inner,
   .panel-map .parallax-inner {
     position: relative !important;
     inset: auto !important;
     height: auto !important;
-    overflow: visible !important;
+    min-height: 0 !important;
+    overflow: clip !important;
+    display: block;
+    justify-content: flex-start;
+  }
+
+  @supports not (overflow: clip) {
+    .panel-about .parallax-inner,
+    .panel-clinic .parallax-inner,
+    .panel-team .parallax-inner,
+    .panel-services .parallax-inner,
+    .panel-testimonials .parallax-inner,
+    .panel-map .parallax-inner {
+      overflow: hidden !important;
+    }
   }
 }
 
@@ -1241,16 +1258,11 @@ dialog.booking-drawer::backdrop {
    MOBILE DRAWER — NORRIS TEXT VISIBILITY
 ======================================== */
 
-/* Force visible ink color for NorrisText glyphs inside the mobile drawer.
-   (Without these rules, .norris-char-inner stays transparent because the
-   theme-scoped rules only target .nav-norris / .site-nav.) */
-
 #mobile-menu .norris-char-inner::before,
 #mobile-menu .norris-char-inner::after {
   color: #171717 !important;
 }
 
-/* Hover: slide both layers to teal (matches desktop nav hover) */
 #mobile-menu a:hover .norris-char-inner::before,
 #mobile-menu a:hover .norris-char-inner::after {
   color: #075874 !important;

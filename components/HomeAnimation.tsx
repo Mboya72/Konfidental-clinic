@@ -12,7 +12,13 @@ import { TEAM, type TeamMember } from "@/data/team";
 import { clinic } from "@/data/clinic";
 
 const FOOTER_LINKS = {
-  Services: ["General Dentistry", "Orthodontics", "Dental Implants", "Teeth Whitening", "Dental Hygiene"],
+  Services: [
+    "General Dentistry",
+    "Orthodontics",
+    "Dental Implants",
+    "Teeth Whitening",
+    "Dental Hygiene",
+  ],
   Clinic: [
     { label: "About us", href: "#about" },
     { label: "Our Services", href: "#services" },
@@ -41,9 +47,9 @@ function ServicesCarousel() {
   }, []);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6 md:w-auto md:flex-row md:items-center">
-      {/* ---------- IMAGE PANEL ---------- */}
-      <div className="relative h-[320px] w-full max-w-[280px] shrink-0 overflow-hidden rounded-xl sm:h-[420px] md:h-[550px] md:w-[300px] lg:w-[350px]">
+    <div className="flex w-full flex-col items-center gap-6 lg:w-auto lg:flex-row lg:items-center">
+      {/* IMAGE PANEL */}
+      <div className="relative h-[320px] w-full max-w-[280px] shrink-0 overflow-hidden rounded-xl sm:h-[420px] md:h-[460px] md:w-[280px] lg:h-[550px] lg:w-[300px] xl:w-[350px]">
         {services.map((service, index) => (
           <img
             key={service.name}
@@ -52,23 +58,18 @@ function ServicesCarousel() {
             className="absolute inset-0 h-full w-full object-cover"
             style={{
               opacity: index === activeIndex ? 1 : 0,
-              transform:
-                index === activeIndex
-                  ? "scale(1.08)" // slow zoom when active (Ken Burns)
-                  : "scale(1)",
+              transform: index === activeIndex ? "scale(1.08)" : "scale(1)",
               transition:
                 "opacity 900ms cubic-bezier(0.4, 0, 0.2, 1), transform 4500ms cubic-bezier(0.4, 0, 0.2, 1)",
               willChange: "opacity, transform",
             }}
           />
         ))}
-
-        {/* Optional subtle gradient overlay for depth */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
       </div>
 
-      {/* ---------- TEXT CAROUSEL ---------- */}
-      <div className="services-list relative h-[200px] w-full max-w-[280px] shrink-0 overflow-hidden sm:h-[260px] md:h-[550px] md:w-[300px] lg:w-[350px]">
+      {/* TEXT CAROUSEL */}
+      <div className="services-list relative h-[200px] w-full max-w-[280px] shrink-0 overflow-hidden sm:h-[260px] md:h-[460px] md:w-[280px] lg:h-[550px] lg:w-[300px] xl:w-[350px]">
         {services.map((service, index) => {
           let offset = index - activeIndex;
           if (offset > services.length / 2) offset -= services.length;
@@ -76,18 +77,12 @@ function ServicesCarousel() {
 
           const distance = Math.abs(offset);
           const opacity =
-            distance === 0
-              ? 1
-              : distance === 1
-                ? 0.35
-                : distance === 2
-                  ? 0.12
-                  : 0;
+            distance === 0 ? 1 : distance === 1 ? 0.35 : distance === 2 ? 0.12 : 0;
 
           return (
             <p
               key={service.name}
-              className="service-name absolute left-0 w-full whitespace-nowrap text-center text-lg font-semibold tracking-tight sm:text-xl md:text-left md:text-3xl lg:text-4xl"
+              className="service-name absolute left-0 w-full whitespace-nowrap text-center text-lg font-semibold tracking-tight sm:text-xl lg:text-left lg:text-3xl xl:text-4xl"
               style={{
                 top: "50%",
                 transform: `translateY(calc(${offset * 44}px - 50%)) scale(${
@@ -109,7 +104,6 @@ function ServicesCarousel() {
   );
 }
 
-
 function ClinicCarousel() {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -129,9 +123,9 @@ function ClinicCarousel() {
   }, []);
 
   return (
-    <div className="flex w-full flex-col items-center gap-6 md:w-auto md:flex-row md:items-center">
+    <div className="flex w-full flex-col items-center gap-6 lg:w-auto lg:flex-row lg:items-center">
       {/* IMAGE PANEL */}
-      <div className="relative h-[320px] w-full max-w-[280px] shrink-0 overflow-hidden rounded-xl sm:h-[420px] md:h-[550px] md:w-[300px] lg:w-[350px]">
+      <div className="relative h-[320px] w-full max-w-[280px] shrink-0 overflow-hidden rounded-xl sm:h-[420px] md:h-[460px] md:w-[280px] lg:h-[550px] lg:w-[300px] xl:w-[350px]">
         {clinic.map((item, index) => (
           <img
             key={item.name}
@@ -151,7 +145,7 @@ function ClinicCarousel() {
       </div>
 
       {/* TEXT CAROUSEL */}
-      <div className="relative h-[200px] w-full max-w-[300px] shrink-0 overflow-hidden sm:h-[260px] md:h-[550px] md:w-[300px] lg:w-[350px]">
+      <div className="relative h-[200px] w-full max-w-[280px] shrink-0 overflow-hidden sm:h-[260px] md:h-[460px] md:w-[280px] lg:h-[550px] lg:w-[300px] xl:w-[350px]">
         {clinic.map((item, index) => {
           let offset = index - activeIndex;
           if (offset > clinic.length / 2) offset -= clinic.length;
@@ -170,7 +164,7 @@ function ClinicCarousel() {
           return (
             <p
               key={item.name}
-              className="absolute left-0 w-full whitespace-nowrap text-center text-lg font-semibold tracking-tight sm:text-xl md:text-left md:text-3xl lg:text-4xl"
+              className="service-name absolute left-0 w-full whitespace-nowrap text-center text-lg font-semibold tracking-tight sm:text-xl lg:text-left lg:text-3xl xl:text-4xl"
               style={{
                 top: "50%",
                 transform: `translateY(calc(${offset * 44}px - 50%)) scale(${
@@ -265,11 +259,7 @@ function TeamModal({
         onClick={onClose}
       />
 
-      {/* 
-        Panel: 
-        Added onWheel={(e) => e.stopPropagation()} 
-        to prevent the background from scrolling when the mouse is over the modal.
-      */}
+      {/* Panel */}
       <div
         className="relative z-10 flex max-h-[90svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:m-4 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
@@ -295,7 +285,7 @@ function TeamModal({
           </svg>
         </button>
 
-        {/* Scrollable content — make sure overscroll is contained */}
+        {/* Scrollable content */}
         <div
           className="overflow-y-auto"
           style={{ overscrollBehavior: "contain" }}
@@ -540,7 +530,7 @@ function BookAppointmentModal({
         onClick={onClose}
       />
 
-      {/* Panel - Includes onWheel stopPropagation to stop background scroll */}
+      {/* Panel */}
       <div
         className="relative z-10 flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:m-4 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
@@ -583,11 +573,18 @@ function BookAppointmentModal({
                 Book an Appointment
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#171717]/60">
-                Fill out the form below and our team will get back to you to confirm your appointment.
+                Fill out the form below and our team will get back to you to
+                confirm your appointment.
               </p>
             </div>
 
-            <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); onClose(); }}>
+            <form
+              className="space-y-5"
+              onSubmit={(e) => {
+                e.preventDefault();
+                onClose();
+              }}
+            >
               <div>
                 <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#171717]/70">
                   Full Name
@@ -652,7 +649,6 @@ function BookAppointmentModal({
   );
 }
 
-
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HomeAnimation() {
@@ -662,15 +658,13 @@ export default function HomeAnimation() {
   const firstSectionRef = useRef<HTMLElement>(null);
   const textOverlayRef = useRef<HTMLDivElement>(null);
 
-  // Add this state
   const [year, setYear] = useState<number | null>(null);
 
-  // Update it when the component mounts
   useEffect(() => {
     setYear(new Date().getFullYear());
   }, []);
 
-  // 👇👇👇 ADD THE NEW useEffect HERE 👇👇👇
+  // Reset scroll on mount + refresh ScrollTrigger after layout settles
   useEffect(() => {
     // 1. Strip hash if present (prevents jumping to a section)
     if (window.location.hash) {
@@ -699,9 +693,8 @@ export default function HomeAnimation() {
       window.removeEventListener("load", onLoad);
     };
   }, []);
-  // 👆👆👆 END OF NEW useEffect 👆👆👆
 
-  // ONLY ONE useEffect IS NEEDED NOW
+  // Hero zoom timeline
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.set(imageRef.current, {
@@ -727,7 +720,9 @@ export default function HomeAnimation() {
 
     return () => ctx.revert();
   }, []);
+
   const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
+
   return (
     <main className="relative w-full bg-[#171717]">
       {/* ALL SECTIONS INCLUDING HERO ARE IN THE STACK */}
@@ -836,10 +831,7 @@ export default function HomeAnimation() {
         <section
           id="about"
           data-cta-theme="light"
-          className="parallax-panel panel-about
-             relative md:sticky
-             h-auto min-h-[100svh] md:min-h-[100svh]
-             overflow-visible"
+          className="parallax-panel panel-about h-auto min-h-svh"
         >
           <div className="parallax-inner px-4 py-12 sm:px-6 sm:py-16 md:px-12 md:py-24 lg:px-20">
             <div className="relative z-10 mx-auto w-full max-w-8xl">
@@ -850,28 +842,26 @@ export default function HomeAnimation() {
                   {/* HEADLINE — big word, wide window */}
                   <div className="inline-flex items-end">
                     <ScrollWipeText
-                      className="text-4xl font-bold tracking-normal sm:text-5xl md:text-7xl lg:text-[7rem]"
-                      text="About us"
+  className="text-5xl font-bold tracking-normal sm:text-6xl md:text-7xl xl:text-[7rem]"
+  text="About us"
                       revealColor="#171717"
                       hiddenColor="#e5e5e5"
                       stagger={0}
                       start="top 85%"
                       end="bottom 50%"
                     />
-                    <span className="text-4xl font-bold tracking-normal text-[#075874] sm:text-5xl md:text-7xl lg:text-[7rem]">
-                      .
-                    </span>
+                    <span className="text-5xl font-bold tracking-normal text-[#075874] sm:text-6xl md:text-7xl xl:text-[7rem]">.</span>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-24">
+              <div className="grid grid-cols-1 gap-12 xl:grid-cols-12 xl:gap-24">
                 {/* LEFT COLUMN */}
-                <div className="flex flex-col justify-between lg:col-span-7">
+                <div className="flex flex-col justify-between xl:col-span-7">
                   <div>
                     {/* SUB-HEADLINE — 2 lines, generous window */}
                     <ScrollWipeText
-                      className="max-w-2xl text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
+  className="max-w-2xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl"
                       lines={[
                         "Your Family Dentist.",
                         <>
@@ -887,7 +877,7 @@ export default function HomeAnimation() {
                       text={undefined}
                     />
 
-                    {/* PARAGRAPH 1 — long text needs a wide window */}
+                    {/* PARAGRAPH 1 */}
                     <ScrollWipeText
                       className="mt-6 max-w-2xl text-base leading-relaxed text-[#171717]/80 sm:mt-8 sm:text-lg md:mt-10 md:text-xl md:leading-relaxed"
                       text="At Konfidental Clinic, we believe every smile deserves exceptional care. We are dedicated to providing quality, personalised dental services for adults and children in a friendly and welcoming environment."
@@ -898,7 +888,7 @@ export default function HomeAnimation() {
                       end="bottom 70%"
                     />
 
-                    {/* PARAGRAPH 2 — same treatment */}
+                    {/* PARAGRAPH 2 */}
                     <ScrollWipeText
                       className="mt-4 max-w-2xl text-base leading-relaxed text-[#171717]/60 sm:mt-6 md:text-[17px] md:leading-relaxed"
                       text="From routine dental check-ups to advanced treatments, we take the time to understand your needs and make every visit as comfortable as possible. Our approach combines professional expertise with genuine care for your confidence and long-term oral health."
@@ -931,7 +921,7 @@ export default function HomeAnimation() {
                           </svg>
                         </div>
                         <div>
-                          {/* Card title — short, narrow window */}
+                          {/* Card title */}
                           <ScrollWipeText
                             className="text-sm font-semibold uppercase tracking-widest text-[#171717]"
                             text="Visit our clinic"
@@ -982,9 +972,9 @@ export default function HomeAnimation() {
                 </div>
 
                 {/* RIGHT COLUMN */}
-                <div className="flex flex-col lg:col-span-5">
+                <div className="mt-4 flex flex-col border-t border-[#171717]/10 pt-10 xl:mt-0 xl:border-t-0 xl:pt-0 xl:col-span-5">
                   <div className="mb-8 sm:mb-10">
-                    {/* EYEBROW — tiny text, tight window */}
+                    {/* EYEBROW */}
                     <ScrollWipeText
                       className="text-[11px] font-bold uppercase tracking-[0.35em] text-[#075874]"
                       text="The Konfidental difference"
@@ -997,8 +987,8 @@ export default function HomeAnimation() {
 
                     {/* RIGHT HEADLINE */}
                     <ScrollWipeText
-                      className="mt-4 text-2xl font-semibold tracking-tight text-[#171717] sm:text-3xl md:text-3xl lg:text-4xl"
-                      text="Care that puts you first."
+  className="mt-4 text-3xl font-semibold tracking-tight text-[#171717] xl:text-4xl"
+  text="Care that puts you first."
                       revealColor="#171717"
                       hiddenColor="#e5e5e5"
                       stagger={0}
@@ -1030,7 +1020,7 @@ export default function HomeAnimation() {
                         className="group border-t border-[#171717]/10 py-5 transition-colors hover:bg-[#fafafa] last:border-b sm:py-8"
                       >
                         <div className="flex items-start gap-4 px-2 sm:gap-6">
-                          {/* Badge — very short text, tightest window */}
+                          {/* Badge */}
                           <ScrollWipeText
                             className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#075874]/10 text-xs font-bold text-[#075874]"
                             text={item.num}
@@ -1041,7 +1031,7 @@ export default function HomeAnimation() {
                             end="bottom 85%"
                           />
                           <div className="min-w-0 flex-1">
-                            {/* Item title — short line */}
+                            {/* Item title */}
                             <ScrollWipeText
                               className="text-lg font-semibold tracking-tight text-[#171717] sm:text-xl md:text-2xl"
                               text={item.title}
@@ -1072,24 +1062,32 @@ export default function HomeAnimation() {
           </div>
         </section>
 
+        {/* Section — Our Clinic */}
         <section
-          id="services"
+          id="clinic"
           data-cta-theme="light"
           data-nav-active="dark"
-          className="parallax-panel bg-amber-50 panel-clinic min-h-screen text-[#0a0a0a]"
+          className="parallax-panel panel-clinic h-auto min-h-svh bg-amber-50 text-[#0a0a0a]"
         >
           <div className="parallax-inner px-4 py-16 sm:px-6 md:px-12 md:py-20 lg:px-20">
-            <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center gap-10 md:flex-row md:gap-0">
-              <ClinicCarousel />
-              <div className="hidden flex-1 items-center px-5 md:flex md:px-8">
-                <div className="h-px flex-1 bg-white/20" />
-                <span className="mx-4 text-2xl md:text-3xl">✦</span>
-                <div className="h-px flex-1 bg-white/20" />
-              </div>
-              <div className="flex w-full shrink-0 items-center justify-center md:w-auto md:justify-start">
-                <h2 className="whitespace-nowrap text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+            <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 xl:flex-row xl:items-center xl:gap-0">
+              {/* Heading */}
+              <div className="flex w-full shrink-0 items-center justify-center xl:w-auto xl:justify-start">
+                <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-left xl:whitespace-nowrap xl:text-6xl">
                   Our Clinic
                 </h2>
+              </div>
+
+              {/* Divider — desktop only */}
+              <div className="hidden flex-1 items-center px-5 xl:flex xl:px-8">
+                <div className="h-px flex-1 bg-[#171717]/15" />
+                <span className="mx-4 text-2xl md:text-3xl">✦</span>
+                <div className="h-px flex-1 bg-[#171717]/15" />
+              </div>
+
+              {/* Carousel — centered below heading */}
+              <div className="flex w-full justify-center xl:w-auto">
+                <ClinicCarousel />
               </div>
             </div>
           </div>
@@ -1100,7 +1098,7 @@ export default function HomeAnimation() {
           id="team"
           data-cta-theme="light"
           data-nav-active="dark"
-          className="parallax-panel panel-team relative md:sticky h-auto min-h-[100svh] md:min-h-[100svh] overflow-visible bg-[#f8f9fa]"
+          className="parallax-panel panel-team h-auto min-h-svh bg-[#f8f9fa]"
         >
           <div className="parallax-inner px-4 py-14 sm:px-6 sm:py-16 md:px-12 md:py-20 lg:px-20">
             <div className="relative z-10 mx-auto max-w-[1300px]">
@@ -1109,7 +1107,7 @@ export default function HomeAnimation() {
                 <div>
                   <div className="inline-flex items-end">
                     <ScrollWipeText
-                      className="text-4xl font-bold tracking-tight mt-5 text-[#171717] sm:text-5xl md:text-6xl lg:text-7xl"
+                      className="mt-5 text-4xl font-bold tracking-tight text-[#171717] sm:text-5xl md:text-6xl lg:text-7xl"
                       text="Our team"
                       revealColor="#171717"
                       hiddenColor="#e5e5e5"
@@ -1146,7 +1144,7 @@ export default function HomeAnimation() {
                 {TEAM.map((member, i) => (
                   <div
                     key={i}
-                    className="group flex flex-col items-center cursor-pointer"
+                    className="group flex cursor-pointer flex-col items-center"
                     onClick={() => setActiveMember(member)}
                     role="button"
                     tabIndex={0}
@@ -1227,26 +1225,33 @@ export default function HomeAnimation() {
           </div>
         </section>
 
-        {/* Section 03 — Our Services */}
+        {/* Section — Our Services */}
         <section
           id="services"
           data-cta-theme="dark"
           data-nav-active="dark"
-          className="parallax-panel panel-services min-h-screen text-white"
+          className="parallax-panel panel-services h-auto min-h-svh text-white"
         >
           <div className="parallax-inner px-4 py-16 sm:px-6 md:px-12 md:py-20 lg:px-20">
-            <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center gap-10 md:flex-row md:gap-0">
-              <div className="flex w-full shrink-0 items-center justify-center md:w-auto md:justify-start">
-                <h2 className="whitespace-nowrap text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
+            <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 xl:flex-row xl:items-center xl:gap-0">
+              {/* Heading */}
+              <div className="flex w-full shrink-0 items-center justify-center xl:w-auto xl:justify-start">
+                <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-left xl:whitespace-nowrap xl:text-6xl">
                   Our Services
                 </h2>
               </div>
-              <div className="hidden flex-1 items-center px-5 md:flex md:px-8">
+
+              {/* Divider — desktop only */}
+              <div className="hidden flex-1 items-center px-5 xl:flex xl:px-8">
                 <div className="h-px flex-1 bg-white/20" />
                 <span className="mx-4 text-2xl md:text-3xl">✦</span>
                 <div className="h-px flex-1 bg-white/20" />
               </div>
-              <ServicesCarousel />
+
+              {/* Carousel — centered below heading */}
+              <div className="flex w-full justify-center xl:w-auto">
+                <ServicesCarousel />
+              </div>
             </div>
           </div>
         </section>
@@ -1256,7 +1261,7 @@ export default function HomeAnimation() {
           data-cta-theme="light"
           data-nav-active="light"
           id="testimonials"
-          className="parallax-panel panel-testimonials relative h-auto overflow-visible"
+          className="parallax-panel panel-testimonials h-auto min-h-svh"
         >
           <div className="parallax-inner px-4 pt-20 pb-6 sm:px-6 sm:pt-24 sm:pb-8 md:px-12 md:pt-32 md:pb-10 lg:px-20 lg:pt-36">
             <div className="relative z-10 mx-auto max-w-8xl">
@@ -1265,7 +1270,7 @@ export default function HomeAnimation() {
                 <div>
                   <div className="mb-5 flex items-center gap-3" />
 
-                  {/* HEADLINE — "Kind words." — wipe word, keep period crisp */}
+                  {/* HEADLINE — "Kind words." */}
                   <div className="inline-flex items-end">
                     <ScrollWipeText
                       className="text-4xl font-bold tracking-tight sm:text-5xl md:text-7xl lg:text-8xl"
@@ -1329,7 +1334,7 @@ export default function HomeAnimation() {
                       ))}
                     </div>
 
-                    {/* QUOTE BODY — flex-1 pushes author row to bottom */}
+                    {/* QUOTE BODY */}
                     <ScrollWipeText
                       className="mb-6 flex-1 text-base leading-relaxed text-[#171717]/85 sm:text-lg"
                       text={`"${t.quote}"`}
@@ -1356,21 +1361,15 @@ export default function HomeAnimation() {
                           start="top 95%"
                           end="bottom 105%"
                         />
-                        {/* Author meta — Local Guide / reviews / photos / time */}
+                        {/* Author meta */}
                         <p className="mt-0.5 text-xs text-[#171717]/50">
                           {t.localGuide && (
                             <span className="font-medium text-[#075874]">
                               Local Guide ·{" "}
                             </span>
                           )}
-                          {t.reviewCount} review{t.reviewCount === 1 ? "" : "s"}
-                          {/* {t.photoCount
-                            ? ` · ${t.photoCount} photo${
-                                t.photoCount === 1 ? "" : "s"
-                              }`
-                            : ""} */}
-                          {/* {" · "} */}
-                          {/* {t.timeAgo} */}
+                          {t.reviewCount} review
+                          {t.reviewCount === 1 ? "" : "s"}
                         </p>
                       </div>
                     </div>
@@ -1384,7 +1383,7 @@ export default function HomeAnimation() {
         {/* Section 06 — Map */}
         <section
           data-cta-theme="light"
-          className="parallax-panel panel-map relative md:sticky h-auto min-h-[100svh] md:min-h-[100svh] overflow-visible bg-[#f8f9fa]"
+          className="parallax-panel panel-map h-auto min-h-svh bg-[#f8f9fa]"
         >
           <div className="parallax-inner px-4 py-10 sm:px-6 sm:py-16 md:px-12 md:py-20 lg:px-20">
             <div className="mx-auto flex w-full max-w-[1300px] flex-col items-center justify-center gap-8 lg:flex-row lg:gap-20">
@@ -1408,7 +1407,7 @@ export default function HomeAnimation() {
                   end="bottom 60%"
                 />
 
-                {/* Headline - Inline the teal period */}
+                {/* Headline */}
                 <div className="inline-flex items-end">
                   <ScrollWipeText
                     className="text-4xl font-bold leading-[0.95] tracking-tight text-[#171717] sm:text-5xl md:text-7xl lg:text-[5.5rem]"
@@ -1477,7 +1476,7 @@ export default function HomeAnimation() {
                     </div>
                   </div>
 
-                  {/* Hours Item — uncomment `hidden sm:flex` below to hide on tiny phones */}
+                  {/* Hours Item */}
                   <div className="flex items-center gap-4 text-[#171717]/80">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-[#171717]/5 text-[#075874]">
                       <svg
@@ -1578,7 +1577,7 @@ export default function HomeAnimation() {
                 </svg>
               </div>
 
-              {/* Brand name — keep period teal outside the wipe */}
+              {/* Brand name */}
               <div className="inline-flex items-end">
                 <ScrollWipeText
                   className="text-2xl font-bold tracking-tight text-[#171717]"
