@@ -74,7 +74,7 @@ export const TEAM: TeamMember[] = [
     ],
     languages: ["English", "Gujarati", "Kiswahili", "Hindi"],
     contact: {
-      phone: "+254 722 687 947",
+      phone: "N/A",
       email: "drheenavaghela@gmail.com",
     },
   },
@@ -120,92 +120,8 @@ export const TEAM: TeamMember[] = [
     ],
     languages: ["English", "Chinese", "Gujarati", "Kiswahili", "Hindi"],
     contact: {
-      phone: "+254 728 699 740",
+      phone: "N/A",
       email: "drmitulvaghela@gmail.com",
     },
-  },
-  {
-    name: "Dr. A",
-    role: "Consulting Dental Surgeon",
-    image: "/assets/images/team/nisha.jpg",
-    bio: "Director & Chief Dental Surgeon at Allsmiles Dental Practice. Long-standing clinical collaborator.",
-    tagline:
-      "Experienced dental surgeon and clinical collaborator, bringing restorative and cosmetic dentistry expertise to the Konfidential team.",
-    expertise: [
-      "Restorative dentistry",
-      "Cosmetic dentistry",
-      "Clinical collaboration & case planning",
-    ],
-    languages: ["English", "Kiswahili", "Hindi"],
-  },
-  {
-    name: "Dr. B",
-    role: "Consulting Dental Surgeon",
-    image: "/assets/images/team/parvin.jpg",
-    bio: "Director & Chief Dental Surgeon at Drs Jandu and Desai Dental Practice. Restorative & surgical expertise.",
-    tagline:
-      "Consulting surgeon with deep restorative and surgical expertise, supporting complex cases at Konfidential.",
-    expertise: [
-      "Restorative dentistry",
-      "Oral surgery",
-      "Complex case management",
-    ],
-    languages: ["English", "Kiswahili", "Hindi", "Punjabi"],
-  },
-  {
-    name: "Sarah ",
-    role: "Practice Manager",
-    image: "/assets/images/team/sarah.jpg",
-    bio: "Oversees patient experience, scheduling and clinic operations to keep every visit seamless.",
-    tagline:
-      "Leads day-to-day clinic operations, ensuring every patient's journey — from booking to follow-up — is smooth and welcoming.",
-    expertise: [
-      "Clinic operations",
-      "Patient experience",
-      "Team coordination",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Grace ",
-    role: "Dental Hygienist",
-    image: "/assets/images/team/grace.jpg",
-    bio: "Preventive care, scaling & polishing, and patient education for lifelong oral health.",
-    tagline:
-      "Focused on preventive care and patient education — helping patients build lifelong oral health habits.",
-    expertise: [
-      "Scaling & polishing",
-      "Preventive care",
-      "Oral health education",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Brian ",
-    role: "Dental Assistant",
-    image: "/assets/images/team/brian.jpg",
-    bio: "Chairside support, sterilisation and patient comfort across all treatment rooms.",
-    tagline:
-      "Provides chairside support across all treatment rooms, ensuring sterility, comfort and smooth procedures.",
-    expertise: [
-      "Chairside assistance",
-      "Sterilisation protocols",
-      "Patient comfort",
-    ],
-    languages: ["English", "Kiswahili"],
-  },
-  {
-    name: "Amina ",
-    role: "Front Desk & Patient Care",
-    image: "/assets/images/team/amina.jpg",
-    bio: "First point of contact — welcoming patients and coordinating appointments with care.",
-    tagline:
-      "The first friendly face you'll meet at Konfidential — coordinating appointments and making every patient feel at home.",
-    expertise: [
-      "Patient reception",
-      "Appointment coordination",
-      "Patient care",
-    ],
-    languages: ["English", "Kiswahili", "Somali"],
   },
 ];
