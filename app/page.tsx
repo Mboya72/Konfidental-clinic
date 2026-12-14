@@ -80,7 +80,7 @@ export default function Home() {
             className="site-brand text-lg font-bold tracking-normal sm:text-xl"
             onClick={handleNavClick}
           >
-            Konfidental.
+            Konfidental Clinic
           </Link>
 
           <div className="flex flex-row items-center gap-4 text-sm font-medium sm:gap-6 md:gap-12 md:text-md">
