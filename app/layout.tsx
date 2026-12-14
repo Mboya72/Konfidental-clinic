@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import StructuredData from "./structured-data";
 
 const gcNorthSans = localFont({
   src: [
@@ -17,28 +18,60 @@ const gcNorthSans = localFont({
   ],
   variable: "--font-gc-north",
   display: "swap",
-  fallback: ["Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.konfidentalclinic.co.ke"),
   title: {
-    default: "Konfidental Clinic | Comfortable Dental Care in Nairobi",
+    default: "Konfidental Clinic | Dentist in Westlands, Nairobi",
     template: "%s | Konfidental Clinic",
   },
   description:
-    "Experience comfortable, modern dental care at Konfidental Clinic in Westlands, Nairobi. From routine checkups to advanced dental treatments, we're here for your smile.",
-  openGraph: {
-    title: "Konfidental Clinic | Comfortable Dental Care",
-    description:
-      "Modern dental care and personalized treatments in Westlands, Nairobi.",
-    type: "website",
-    locale: "en_KE",
-    siteName: "Konfidental Clinic",
-  },
+    "Looking for a dentist in Westlands, Nairobi? Konfidental Clinic offers personalized dental care, preventive dentistry and modern dental treatments. Book your appointment today.",
+  applicationName: "Konfidental Clinic",
+  keywords: [
+    "Konfidental Clinic",
+    "dentist in Westlands",
+    "dental clinic in Westlands",
+    "dentist in Nairobi",
+    "dental clinic in Nairobi",
+    "best dentist in Nairobi",
+    "teeth whitening Nairobi",
+    "dental implants Nairobi",
+    "general dentistry Nairobi",
+    "professional dental care Kenya",
+    "Dr Heena Vaghela",
+  ],
+  authors: [{ name: "Konfidental Clinic" }],
+  creator: "Konfidental Clinic",
+  publisher: "Konfidental Clinic",
+
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_KE",
+    siteName: "Konfidental Clinic",
+    title: "Konfidental Clinic | Comfortable Dental Care in Nairobi",
+    description:
+      "Your smile deserves comfortable, personalized dental care. Visit Konfidental Clinic in Westlands, Nairobi.",
+    // Add your actual production-domain URL and OG image.
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Konfidental Clinic | Dentist in Westlands, Nairobi",
+    description:
+      "Modern, personalized dental care in Westlands, Nairobi. Book your appointment with Konfidental Clinic.",
   },
 };
 
@@ -49,32 +82,11 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-KE"
       className={`${gcNorthSans.variable} h-full antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ("scrollRestoration" in history) {
-                history.scrollRestoration = "manual";
-              }
-
-              if (window.location.hash) {
-                history.replaceState(
-                  null,
-                  "",
-                  window.location.pathname + window.location.search
-                );
-              }
-
-              window.scrollTo(0, 0);
-            `,
-          }}
-        />
-      </head>
-
       <body className="flex min-h-full flex-col font-(family-name:--font-gc-north)">
+        <StructuredData />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
