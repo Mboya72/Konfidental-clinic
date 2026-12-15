@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +12,10 @@ export default function BookingModal({
   onClose,
 }: BookingModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [minDate, setMinDate] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -43,18 +46,69 @@ export default function BookingModal({
     }
   };
 
-  const [minDate, setMinDate] = useState("");
+  useEffect(() => {
+    const today = new Date();
+    const localDate = new Date(
+      today.getTime() - today.getTimezoneOffset() * 60000
+    )
+      .toISOString()
+      .split("T")[0];
 
-useEffect(() => {
-  const today = new Date();
-  const localDate = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-  )
-    .toISOString()
-    .split("T")[0];
+    setMinDate(localDate);
+  }, []);
 
-  setMinDate(localDate);
-}, []);
+  useEffect(() => {
+    if (isOpen) {
+      setSubmitError(null);
+      setSubmitted(false);
+      setIsSubmitting(false);
+    }
+  }, [isOpen]);
+
+  // 👇👇👇 PASTE handleSubmit HERE 👇👇👇
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitError(null);
+    setSubmitted(false);
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      name: String(formData.get("name") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      phone: String(formData.get("phone") ?? ""),
+      service: String(formData.get("service") ?? ""),
+      date: String(formData.get("date") ?? ""),
+      message: String(formData.get("message") ?? ""),
+    };
+
+    try {
+      const res = await fetch("/api/book-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || "Something went wrong");
+      }
+
+      form.reset();
+      setSubmitted(true);
+
+      setTimeout(() => {
+        handleClose();
+      }, 1800);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Something went wrong"
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <dialog
@@ -87,10 +141,7 @@ useEffect(() => {
 
         <form
           className="flex w-full flex-col gap-7 sm:gap-9"
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleClose();
-          }}
+          onSubmit={handleSubmit}
         >
           {/* Heading */}
           <div className="max-w-xl pr-2 sm:pr-12">
@@ -118,7 +169,7 @@ useEffect(() => {
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-name"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Full Name
               </label>
@@ -138,7 +189,7 @@ useEffect(() => {
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-email"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Email Address
               </label>
@@ -158,7 +209,7 @@ useEffect(() => {
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-phone"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Phone Number
               </label>
@@ -178,7 +229,7 @@ useEffect(() => {
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-service"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Dental Service
               </label>
@@ -216,25 +267,26 @@ useEffect(() => {
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-date"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Preferred Date
               </label>
 
               <input
-  name="date"
-  type="date"
-  min={minDate}
-  required
-  className="block w-full min-w-0 max-w-full cursor-pointer bg-transparent text-sm text-[#171717] outline-none sm:text-base"
-/>
+                id="booking-date"
+                name="date"
+                type="date"
+                min={minDate}
+                required
+                className="block w-full min-w-0 max-w-full cursor-pointer bg-transparent text-sm text-[#171717] outline-none sm:text-base"
+              />
             </div>
 
             {/* Additional Information */}
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
               <label
                 htmlFor="booking-message"
-                className="mb-2 block text-[12px] font-bold uppercase tracking-[1] text-[#00000]/50"
+                className="mb-2 block text-[12px] font-bold uppercase tracking-wide text-black/50"
               >
                 Additional Information
               </label>
@@ -250,23 +302,38 @@ useEffect(() => {
           </div>
 
           {/* Submit Area */}
-          <div className="flex w-full flex-col gap-5  pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-7">
+          <div className="flex w-full flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-7">
 
-            <p className="max-w-sm text-[11px] leading-relaxed text-[#171717]/50 sm:text-xs">
-              By submitting this form, you agree to our{" "}
-              <a
-                href="/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-[#075874] underline underline-offset-2 transition-colors hover:text-[#171717]"
-              >
-                Privacy Policy
-              </a>.
-            </p>
+            <div className="max-w-sm">
+              <p className="text-[11px] leading-relaxed text-[#171717]/50 sm:text-xs">
+                By submitting this form, you agree to our{" "}
+                <a
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#075874] underline underline-offset-2 transition-colors hover:text-[#171717]"
+                >
+                  Privacy Policy
+                </a>.
+              </p>
+
+              {submitError && (
+                <p className="mt-2 text-[11px] font-medium text-red-600 sm:text-xs">
+                  {submitError}
+                </p>
+              )}
+
+              {submitted && (
+                <p className="mt-2 text-[11px] font-medium text-[#075874] sm:text-xs">
+                  Thanks! Your request has been sent — we&apos;ll be in touch shortly.
+                </p>
+              )}
+            </div>
 
             <button
               type="submit"
-              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#075874] px-6 py-4 text-xs font-semibold text-white shadow-lg shadow-[#075874]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#171717] hover:shadow-xl sm:w-auto sm:px-8 sm:text-sm"
+              disabled={isSubmitting || submitted}
+              className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#075874] px-6 py-4 text-xs font-semibold text-white shadow-lg shadow-[#075874]/15 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#171717] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:w-auto sm:px-8 sm:text-sm"
             >
               {/* Calendar Check Icon */}
               <svg
@@ -283,7 +350,13 @@ useEffect(() => {
                 <path d="M16 3v4M8 3v4M3 11h18M9 16l2 2 4-4" />
               </svg>
 
-              <span>Request Appointment</span>
+              <span>
+                {isSubmitting
+                  ? "Sending…"
+                  : submitted
+                  ? "Sent!"
+                  : "Request Appointment"}
+              </span>
 
               <svg
                 width="16"
