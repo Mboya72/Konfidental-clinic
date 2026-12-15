@@ -77,7 +77,7 @@ export default function HomeClient() {
 
           <Link
             href="/"
-            className="site-brand text-lg pl-40 font-bold tracking-normal sm:text-xl"
+            className="site-brand text-lg lg:pl-40 font-bold tracking-normal sm:text-xl"
             onClick={handleNavClick}
           >
             KonfiDental Clinic
