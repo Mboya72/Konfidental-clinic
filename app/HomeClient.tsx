@@ -111,10 +111,10 @@ export default function HomeClient() {
             </a>
 
             <a
-              href="mailto:drheenavaghela@gmail.com"
+              href="mailto:info@konfidental.co.ke"
               className="hidden nav-norris sm:inline-flex"
             >
-              <NorrisText text="drheenavaghela@gmail.com" />
+              <NorrisText text="info@konfidental.co.ke" />
             </a>
 
             {/* Hamburger */}

@@ -6,7 +6,7 @@ export default function StructuredData() {
     name: "Konfidental Clinic",
     description:
       "Dental clinic providing personalized dental care in Westlands, Nairobi, Kenya.",
-    email: "drheenavaghela@gmail.com",
+    email: "info@konfidental.co.ke",
     address: {
       "@type": "PostalAddress",
       streetAddress:

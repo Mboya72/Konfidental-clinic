@@ -1750,11 +1750,11 @@ export default function HomeAnimation() {
                   </li>
                   <li>
                     <a
-                      href="mailto:drheenavaghela@gmail.com"
+                      href="mailto:info@konfidental.co.ke"
                       className="break-all transition-colors hover:text-[#075874]"
                     >
                       <ScrollWipeText
-                        text="drheenavaghela@gmail.com"
+                        text="info@konfidental.co.ke"
                         revealColor="#171717"
                         hiddenColor="#e5e5e5"
                         stagger={0}

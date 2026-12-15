@@ -75,7 +75,7 @@ export const TEAM: TeamMember[] = [
     languages: ["English", "Gujarati", "Kiswahili", "Hindi"],
     contact: {
       phone: "N/A",
-      email: "drheenavaghela@gmail.com",
+      email: "drheena@konfidental.co.ke",
     },
   },
   {
@@ -121,7 +121,7 @@ export const TEAM: TeamMember[] = [
     languages: ["English", "Chinese", "Gujarati", "Kiswahili", "Hindi"],
     contact: {
       phone: "N/A",
-      email: "drmitulvaghela@gmail.com",
+      email: "info@konfidental.co.ke",
     },
   },
 ];
