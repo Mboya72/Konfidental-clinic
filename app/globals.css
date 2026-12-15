@@ -30,6 +30,63 @@ body {
   font-family: var(--font-gc-north), sans-serif;
 }
 
+/* ─── SOCIAL ICONS ───────────────────────────── */
+
+.nav-social-icon svg {
+  display: block;
+}
+
+/* Facebook — brand blue */
+.nav-social-icon[aria-label="Facebook"] svg {
+  color: #1877f2;
+  transition: filter 300ms ease, transform 300ms ease;
+}
+
+.nav-social-icon[aria-label="Facebook"]:hover svg {
+  filter: brightness(1.1);
+}
+
+/* Instagram — gradient is defined inside the SVG itself,
+   nothing extra needed; just make sure the outer link
+   doesn't override its stroke/fill */
+.nav-social-icon[aria-label="Instagram"] svg {
+  transition: filter 300ms ease, transform 300ms ease;
+}
+
+.nav-social-icon[aria-label="Instagram"]:hover svg {
+  filter: brightness(1.08) saturate(1.1);
+}
+
+/* Keep brand colours visible on the dark services panel
+   (data-nav-active="dark") — otherwise brand colours can
+   look muted against #075874 */
+[data-nav-active="dark"] .nav-social-icon svg {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+/* ─── NAV ICON + TEXT AS ONE UNIT ─────────────────────── */
+
+.nav-icon-link {
+  color: #171717;
+  transition: color 400ms var(--anim--hover-ease, 400ms ease);
+}
+
+[data-nav-active="dark"] .nav-icon-link {
+  color: #ffffff;
+}
+
+[data-nav-active="light"] .nav-icon-link {
+  color: #171717;
+}
+
+/* On hover, the icon and the text's "::after" both take the
+   secondary colour in the same frame */
+.nav-icon-link:hover,
+[data-nav-active="light"] .nav-icon-link:hover,
+[data-nav-active="dark"] .nav-icon-link:hover {
+  color: var(--norris-secondary);
+}
+
 /* ─── TEAM PANEL ─────────────────────────────────────────── */
 .panel-team {
   z-index: 15;

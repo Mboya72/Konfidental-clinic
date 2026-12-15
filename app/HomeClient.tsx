@@ -56,24 +56,71 @@ export default function HomeClient() {
       <header className="site-nav fixed left-0 top-0 z-50 w-full">
         <nav className="mx-auto flex h-16 w-full items-center justify-between px-4 sm:px-6 md:px-12 lg:px-20">
           {/* Desktop links */}
-          <div className="hidden items-center gap-8 text-sm font-medium md:flex">
-            <Link
-              href="https://www.facebook.com/drheenavagheladentalclinic"
-              className="nav-norris"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <NorrisText text="Facebook" />
-            </Link>
-            <Link
-              href="https://www.instagram.com/konfidentalclinic/"
-              className="nav-norris"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <NorrisText text="Instagram" />
-            </Link>
-          </div>
+          <div className="hidden items-center gap-5 md:flex">
+  <Link
+    href="https://www.facebook.com/drheenavagheladentalclinic"
+    className="nav-social-icon transition-transform duration-300 hover:scale-110"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Facebook"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg>
+  </Link>
+
+  <Link
+    href="https://www.instagram.com/konfidentalclinic/"
+    className="nav-social-icon transition-transform duration-300 hover:scale-110"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+  >
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="igGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FEDA75" />
+          <stop offset="25%" stopColor="#FA7E1E" />
+          <stop offset="50%" stopColor="#D62976" />
+          <stop offset="75%" stopColor="#962FBF" />
+          <stop offset="100%" stopColor="#4F5BD5" />
+        </linearGradient>
+      </defs>
+      <rect
+        x="2"
+        y="2"
+        width="20"
+        height="20"
+        rx="5"
+        stroke="url(#igGradient)"
+      />
+      <circle cx="12" cy="12" r="4" stroke="url(#igGradient)" />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1"
+        fill="url(#igGradient)"
+        stroke="none"
+      />
+    </svg>
+  </Link>
+</div>
 
           <Link
             href="/"
@@ -85,30 +132,31 @@ export default function HomeClient() {
 
           <div className="flex flex-row items-center gap-4 text-sm font-medium sm:gap-6 md:gap-12 md:text-md">
             <a
-              href="tel:+254722687947"
-              className="flex items-center gap-1.5 nav-norris"
-              aria-label="Call us"
-            >
-              <svg
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-[18px] w-[18px]"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg>
-              <span className="hidden sm:inline">
-                <NorrisText text="Call Now" />
-              </span>
-              <span className="inline sm:hidden">
-                <NorrisText text="Call" />
-              </span>
-            </a>
+  href="tel:+254722687947"
+  className="nav-norris nav-icon-link flex items-center gap-1.5"
+  aria-label="Call us"
+>
+  <svg
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-[16px] w-[16px] shrink-0"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+
+  <span className="hidden sm:inline">
+    <NorrisText text="Call Now" />
+  </span>
+  <span className="inline sm:hidden">
+    <NorrisText text="Call" />
+  </span>
+</a>
 
             <a
               href="mailto:info@konfidental.co.ke"
