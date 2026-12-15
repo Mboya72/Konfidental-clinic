@@ -6,9 +6,6 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL!;
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
-    "/about",
-    "/services",
-    "/contact",
   ];
 
   return routes.map((route) => ({
