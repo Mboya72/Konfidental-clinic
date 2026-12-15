@@ -77,10 +77,10 @@ export default function HomeClient() {
 
           <Link
             href="/"
-            className="site-brand text-lg font-bold tracking-normal sm:text-xl"
+            className="site-brand text-lg pl-40 font-bold tracking-normal sm:text-xl"
             onClick={handleNavClick}
           >
-            Konfidental Clinic
+            KonfiDental Clinic
           </Link>
 
           <div className="flex flex-row items-center gap-4 text-sm font-medium sm:gap-6 md:gap-12 md:text-md">
