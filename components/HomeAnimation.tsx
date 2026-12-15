@@ -211,34 +211,29 @@ function TeamModal({
   onClose: () => void;
 }) {
   useEffect(() => {
-    if (!member) return;
+  if (!member) return;
 
-    const triggers = ScrollTrigger.getAll();
-    triggers.forEach((t) => t.disable());
+  const scrollbarWidth =
+    window.innerWidth - document.documentElement.clientWidth;
+  const prevOverflow = document.body.style.overflow;
+  const prevPaddingRight = document.body.style.paddingRight;
 
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
+  document.body.style.overflow = "hidden";
+  if (scrollbarWidth > 0) {
+    document.body.style.paddingRight = `${scrollbarWidth}px`;
+  }
 
-    document.body.style.overflow = "hidden";
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") onClose();
+  };
+  document.addEventListener("keydown", onKey);
 
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-      triggers.forEach((t) => t.enable());
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    };
-  }, [member, onClose]);
+  return () => {
+    document.removeEventListener("keydown", onKey);
+    document.body.style.overflow = prevOverflow;
+    document.body.style.paddingRight = prevPaddingRight;
+  };
+}, [member, onClose]);
 
   if (!member) return null;
 
@@ -497,8 +492,11 @@ function BookAppointmentModal({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
       document.body.style.paddingRight = prevPaddingRight;
-      triggers.forEach((t) => t.enable());
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        triggers.forEach((t) => t.enable());
+      });
     };
   }, [open, onClose]);
 
@@ -1009,7 +1007,7 @@ export default function HomeAnimation() {
           </div>
         </section>
 
-                        <section
+        <section
           id="clinic"
           data-cta-theme="light"
           data-nav-active="dark"
@@ -1017,7 +1015,6 @@ export default function HomeAnimation() {
         >
           <div className="parallax-inner px-4 py-16 sm:px-6 md:px-12 md:py-20 lg:px-20">
             <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 xl:flex-row xl:items-center xl:gap-0">
-              
               {/* Heading — On top on mobile, Right on desktop */}
               <div className="order-1 flex w-full shrink-0 items-center justify-center xl:order-3 xl:w-auto xl:justify-end">
                 <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl xl:text-right xl:whitespace-nowrap xl:text-6xl">
@@ -1036,161 +1033,156 @@ export default function HomeAnimation() {
               <div className="order-3 flex w-full justify-center xl:order-1 xl:w-auto">
                 <ClinicCarousel />
               </div>
-
             </div>
           </div>
         </section>
 
-        
-<section
-  id="team"
-  data-cta-theme="light"
-  data-nav-active="dark"
-  className="parallax-panel panel-team relative z-10 h-auto bg-[#f8f9fa]"
->
-  <div className="parallax-inner py-10 sm:py-12 lg:py-14">
-  <div className="relative z-10 mx-auto w-[90vw]">
+        <section
+          id="team"
+          data-cta-theme="light"
+          data-nav-active="dark"
+          className="parallax-panel panel-team relative z-10 h-auto bg-[#f8f9fa]"
+        >
+          <div className="parallax-inner py-10 sm:py-12 lg:py-14">
+            <div className="relative z-10 mx-auto w-[90vw]">
+              {/* Heading */}
+              <div className="mb-5 flex flex-col gap-3 sm:mb-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <span className="mb-1 block text-[9px] font-semibold uppercase tracking-[0.25em] text-[#075874]">
+                    The people behind your smile
+                  </span>
 
-      {/* Heading */}
-      <div className="mb-5 flex flex-col gap-3 sm:mb-6 md:flex-row md:items-end md:justify-between">
-        <div>
-          <span className="mb-1 block text-[9px] font-semibold uppercase tracking-[0.25em] text-[#075874]">
-            The people behind your smile
-          </span>
+                  <div className="inline-flex items-end">
+                    <ScrollWipeText
+                      className="text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl md:text-5xl lg:text-7xl"
+                      text="Our team"
+                      revealColor="#171717"
+                      hiddenColor="#e5e5e5"
+                      stagger={0}
+                      start="top 85%"
+                      end="bottom 50%"
+                    />
+                    <span className="text-3xl font-bold tracking-tight text-[#075874] sm:text-4xl md:text-5xl lg:text-6xl">
+                      .
+                    </span>
+                  </div>
+                </div>
 
-          <div className="inline-flex items-end">
-            <ScrollWipeText
-              className="text-3xl font-bold tracking-tight text-[#171717] sm:text-4xl md:text-5xl lg:text-7xl"
-              text="Our team"
-              revealColor="#171717"
-              hiddenColor="#e5e5e5"
-              stagger={0}
-              start="top 85%"
-              end="bottom 50%"
-            />
-            <span className="text-3xl font-bold tracking-tight text-[#075874] sm:text-4xl md:text-5xl lg:text-6xl">
-              .
-            </span>
-          </div>
-        </div>
-
-        <div className="hidden w-full items-center gap-4 md:flex md:max-w-xs">
-          <div className="h-px flex-1 bg-[#171717]/15" />
-          <span className="text-xl text-[#075874]">✳</span>
-        </div>
-      </div>
-
-      {/* Introduction */}
-      <ScrollWipeText
-        className="mb-7 max-w-lg text-xs leading-relaxed text-[#171717]/60 sm:mb-9 sm:text-sm"
-        text="Personalised care starts with the people behind it. Meet the professionals dedicated to making every visit comfortable and every smile healthier."
-        revealColor="#171717"
-        hiddenColor="#e5e5e5"
-        stagger={0}
-        start="top 88%"
-        end="bottom 65%"
-      />
-
-      {/* Team members */}
-      <div className="grid grid-cols-2 justify-center gap-5 sm:gap-10 lg:gap-16">
-        {TEAM.slice(0, 2).map((member, i) => (
-          <article
-            key={member.name}
-            onClick={() => setActiveMember(member)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setActiveMember(member);
-              }
-            }}
-            aria-label={`View ${member.name}'s profile`}
-            className="group flex cursor-pointer flex-col items-center"
-          >
-            {/* Circular portrait */}
-            <div className="relative mb-3 aspect-square w-full max-w-[145px] sm:mb-4 sm:max-w-[175px] md:max-w-[205px] lg:max-w-[350px]">
-              <div className="relative h-full w-full overflow-hidden rounded-full bg-[#e5e5e5] ring-1 ring-[#171717]/5">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  loading="lazy"
-                  className="h-full w-full rounded-full object-cover grayscale transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
-                />
-
-                <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                <div className="hidden w-full items-center gap-4 md:flex md:max-w-xs">
+                  <div className="h-px flex-1 bg-[#171717]/15" />
+                  <span className="text-xl text-[#075874]">✳</span>
+                </div>
               </div>
 
-              {/* Profile button */}
-              <div className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#075874] shadow-[0_3px_12px_rgba(0,0,0,0.12)] ring-1 ring-[#171717]/5 transition-all duration-300 group-hover:bg-[#075874] group-hover:text-white sm:h-8 sm:w-8">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M7 17 17 7M7 7h10v10" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Member details */}
-            <div className="w-full text-center">
-              <div className="mb-1 flex items-center justify-center gap-1.5">
-                <span className="h-1 w-1 rounded-full bg-[#075874]" />
-
-                <ScrollWipeText
-                  className="text-xs font-semibold tracking-tight text-[#171717] sm:text-sm md:text-base"
-                  text={member.name}
-                  revealColor="#171717"
-                  hiddenColor="#dcdcdc"
-                  stagger={0}
-                  start="top 92%"
-                  end="bottom 75%"
-                />
-              </div>
-
+              {/* Introduction */}
               <ScrollWipeText
-                className="text-[10px] leading-snug text-[#171717]/55 sm:text-xs"
-                text={member.role}
+                className="mb-7 max-w-lg text-xs leading-relaxed text-[#171717]/60 sm:mb-9 sm:text-sm"
+                text="Personalised care starts with the people behind it. Meet the professionals dedicated to making every visit comfortable and every smile healthier."
                 revealColor="#171717"
                 hiddenColor="#e5e5e5"
                 stagger={0}
-                start="top 95%"
-                end="bottom 78%"
+                start="top 88%"
+                end="bottom 65%"
               />
 
-              <p className="mx-auto mt-2 hidden max-w-[300px] text-[11px] leading-relaxed text-[#171717]/50 sm:block md:text-xs">
-                {member.bio}
-              </p>
+              {/* Team members */}
+              <div className="grid grid-cols-2 justify-center gap-5 sm:gap-10 lg:gap-16">
+                {TEAM.slice(0, 2).map((member, i) => (
+                  <article
+                    key={member.name}
+                    onClick={() => setActiveMember(member)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setActiveMember(member);
+                      }
+                    }}
+                    aria-label={`View ${member.name}'s profile`}
+                    className="group flex cursor-pointer flex-col items-center"
+                  >
+                    {/* Circular portrait */}
+                    <div className="relative mb-3 aspect-square w-full max-w-[145px] sm:mb-4 sm:max-w-[175px] md:max-w-[205px] lg:max-w-[350px]">
+                      <div className="relative h-full w-full overflow-hidden rounded-full bg-[#e5e5e5] ring-1 ring-[#171717]/5">
+                        <img
+                          src={member.image}
+                          alt={member.name}
+                          loading="lazy"
+                          className="h-full w-full rounded-full object-cover grayscale transition-all duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0"
+                        />
 
-              <span className="mt-3 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#075874] transition-all duration-300 group-hover:gap-3">
-                View profile <span>→</span>
-              </span>
+                        <div className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                      </div>
+
+                      {/* Profile button */}
+                      <div className="absolute bottom-1 right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#075874] shadow-[0_3px_12px_rgba(0,0,0,0.12)] ring-1 ring-[#171717]/5 transition-all duration-300 group-hover:bg-[#075874] group-hover:text-white sm:h-8 sm:w-8">
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M7 17 17 7M7 7h10v10" />
+                        </svg>
+                      </div>
+                    </div>
+
+                    {/* Member details */}
+                    <div className="w-full text-center">
+                      <div className="mb-1 flex items-center justify-center gap-1.5">
+                        <span className="h-1 w-1 rounded-full bg-[#075874]" />
+
+                        <ScrollWipeText
+                          className="text-xs font-semibold tracking-tight text-[#171717] sm:text-sm md:text-base"
+                          text={member.name}
+                          revealColor="#171717"
+                          hiddenColor="#dcdcdc"
+                          stagger={0}
+                          start="top 92%"
+                          end="bottom 75%"
+                        />
+                      </div>
+
+                      <ScrollWipeText
+                        className="text-[10px] leading-snug text-[#171717]/55 sm:text-xs"
+                        text={member.role}
+                        revealColor="#171717"
+                        hiddenColor="#e5e5e5"
+                        stagger={0}
+                        start="top 95%"
+                        end="bottom 78%"
+                      />
+
+                      <p className="mx-auto mt-2 hidden max-w-[300px] text-[11px] leading-relaxed text-[#171717]/50 sm:block md:text-xs">
+                        {member.bio}
+                      </p>
+
+                      <span className="mt-3 inline-flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#075874] transition-all duration-300 group-hover:gap-3">
+                        View profile <span>→</span>
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              {/* Footer */}
+              <div className="mt-8 flex items-center justify-between border-t border-[#171717]/10 pt-4 sm:mt-10">
+                <p className="text-[10px] text-[#171717]/50 sm:text-xs">
+                  Thoughtful care. Experienced hands. Healthier smiles.
+                </p>
+
+                <span className="hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-[#075874] sm:block">
+                  Konfidental Clinic
+                </span>
+              </div>
             </div>
-          </article>
-        ))}
-      </div>
-
-      {/* Footer */}
-      <div className="mt-8 flex items-center justify-between border-t border-[#171717]/10 pt-4 sm:mt-10">
-        <p className="text-[10px] text-[#171717]/50 sm:text-xs">
-          Thoughtful care. Experienced hands. Healthier smiles.
-        </p>
-
-        <span className="hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-[#075874] sm:block">
-          Konfidental Clinic
-        </span>
-      </div>
-
-    </div>
-  </div>
-</section>
-
+          </div>
+        </section>
 
         <section
           id="services"
