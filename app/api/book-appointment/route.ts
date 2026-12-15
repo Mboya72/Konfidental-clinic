@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     const serviceLabel = SERVICE_LABELS[service] ?? service;
 
     const { data, error } = await resend.emails.send({
-      from: "Smile Dental <info@konfidental.co.ke>", // replace with verified domain
+      from: "KonfiDental Website <info@konfidental.co.ke>", // replace with verified domain
       to: ["info@konfidental.co.ke"],        // replace with your inbox
       replyTo: email,
       subject: `New Appointment Request — ${escapeHtml(name)}`,
