@@ -6,6 +6,7 @@ import NorrisText from "@/components/NorrisText";
 import HomeAnimation from "@/components/HomeAnimation";
 import ThemeController from "@/components/ThemeController";
 import BookingModal from "@/components/BookingModal";
+import Logo from "@/components/Logo";
 
 export default function HomeClient() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -123,12 +124,12 @@ export default function HomeClient() {
 </div>
 
           <Link
-            href="/"
-            className="site-brand text-lg lg:pl-40 font-bold tracking-normal sm:text-xl"
-            onClick={handleNavClick}
-          >
-            KonfiDental Clinic
-          </Link>
+  href="/"
+  className="site-brand nav-logo lg:pl-40"
+  onClick={handleNavClick}
+>
+  <Logo />
+</Link>
 
           <div className="flex flex-row items-center gap-4 text-sm font-medium sm:gap-6 md:gap-12 md:text-md">
             <a
@@ -167,13 +168,13 @@ export default function HomeClient() {
 
             {/* Hamburger */}
             <button
-              type="button"
-              onClick={() => setIsMenuOpen((o) => !o)}
-              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-              className="hamburger-btn relative z-[60] flex h-10 w-10 flex-col items-center justify-center text-current md:hidden"
-            >
+  type="button"
+  onClick={() => setIsMenuOpen((o) => !o)}
+  aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+  aria-expanded={isMenuOpen}
+  aria-controls="mobile-menu"
+  className="nav-hamburger hamburger-btn relative z-[60] flex h-10 w-10 flex-col items-center justify-center md:hidden"
+>
               <span
                 className={`hamburger-line block h-[2px] w-6 rounded-full bg-current transition-all duration-300 ease-out ${
                   isMenuOpen

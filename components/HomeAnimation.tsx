@@ -689,7 +689,7 @@ export default function HomeAnimation() {
   const [activeMember, setActiveMember] = useState<TeamMember | null>(null);
 
   return (
-    <main className="relative w-full bg-[#171717]">
+    <main className="relative w-full bg-[var(--background)]">
       <div className="parallax-stack relative z-10">
         {/* HERO PANEL - Keeps sticky & clip */}
         <div

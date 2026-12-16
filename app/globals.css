@@ -18,16 +18,60 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* ─── TRAJAN FONT ─────────────────────────────────────── */
+
+@font-face {
+  font-family: "Trajan";
+  src: url("/fonts/Trajan-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-gc-north);
+  --font-trajan: "Trajan", serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-gc-north), sans-serif;
+}
+
+/* ─── ADAPTIVE LOGO ───────────────────────────────────── */
+
+.nav-logo {
+  --logo-ink: #075874;
+  --logo-underline: #99cccc;
+  transition: color 400ms var(--anim--hover-ease, 400ms ease);
+}
+
+[data-nav-active="light"] .nav-logo {
+  --logo-ink: #075874;
+  --logo-underline: #99cccc;
+}
+
+[data-nav-active="dark"] .nav-logo {
+  --logo-ink: #ffffff;
+  --logo-underline: #99cccc;
+}
+
+/* ─── ADAPTIVE HAMBURGER ──────────────────────────────── */
+
+.nav-hamburger {
+  color: #171717;
+  transition: color 400ms var(--anim--hover-ease, 400ms ease);
+}
+
+[data-nav-active="light"] .nav-hamburger {
+  color: #171717;
+}
+
+[data-nav-active="dark"] .nav-hamburger {
+  color: #ffffff;
 }
 
 /* ─── SOCIAL ICONS ───────────────────────────── */
