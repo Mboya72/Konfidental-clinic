@@ -149,7 +149,7 @@ export default function BookingModal({
               Your New smile starts here
             </span>
 
-            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-[#171717] sm:text-5xl md:text-6xl">
+            <h2 className="text-3xl font-bold leading-[1.1] tracking-tight text-[#171717] sm:text-4xl md:text-6xl">
               Book an
               <br />
               Appointment<span className="text-[#075874]">.</span>
@@ -163,7 +163,7 @@ export default function BookingModal({
           </div>
 
           {/* Input Grid */}
-          <div className="grid w-full min-w-0 grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 sm:gap-y-8">
+          <div className="grid w-full min-w-0 grid-cols-2 gap-x-8 gap-y-2 sm:grid-cols-2 sm:gap-y-8">
 
             {/* Name */}
             <div className="min-w-0 border-b border-[#171717]/15 pb-3 transition-colors focus-within:border-[#075874]">
