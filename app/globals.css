@@ -41,23 +41,20 @@ body {
   font-family: var(--font-gc-north), sans-serif;
 }
 
-/* ─── ADAPTIVE LOGO ───────────────────────────────────── */
+/* ─── ADAPTIVE LOGO SWAP ──────────────────────────────── */
 
-.nav-logo {
-  --logo-ink: #075874;
-  --logo-underline: #99cccc;
-  transition: color 400ms var(--anim--hover-ease, 400ms ease);
+.nav-logo-dark,
+.nav-logo-light {
+  transition: opacity 400ms var(--anim--hover-ease, 400ms ease);
 }
 
-[data-nav-active="light"] .nav-logo {
-  --logo-ink: #075874;
-  --logo-underline: #99cccc;
-}
+/* Light panels → show dark logo */
+[data-nav-active="light"] .nav-logo-dark  { opacity: 1; }
+[data-nav-active="light"] .nav-logo-light { opacity: 0; }
 
-[data-nav-active="dark"] .nav-logo {
-  --logo-ink: #ffffff;
-  --logo-underline: #99cccc;
-}
+/* Dark panels → show light logo */
+[data-nav-active="dark"] .nav-logo-dark  { opacity: 0; }
+[data-nav-active="dark"] .nav-logo-light { opacity: 1; }
 
 /* ─── ADAPTIVE HAMBURGER ──────────────────────────────── */
 

@@ -6,7 +6,6 @@ import NorrisText from "@/components/NorrisText";
 import HomeAnimation from "@/components/HomeAnimation";
 import ThemeController from "@/components/ThemeController";
 import BookingModal from "@/components/BookingModal";
-import Logo from "@/components/Logo";
 
 export default function HomeClient() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -123,12 +122,25 @@ export default function HomeClient() {
   </Link>
 </div>
 
-          <Link
+   <Link
   href="/"
-  className="site-brand nav-logo lg:pl-40"
+  className="site-brand nav-logo-swap relative inline-block lg:pl-40"
   onClick={handleNavClick}
 >
-  <Logo />
+  {/* Dark logo — shown on light backgrounds */}
+  <img
+    src="/assets/dark.svg"
+    alt="Konfidental Clinic"
+    className="nav-logo-dark h-10 w-auto"
+  />
+
+  {/* Light logo — shown on dark backgrounds */}
+  <img
+    src="/assets/light.svg"
+    alt=""
+    aria-hidden="true"
+    className="nav-logo-light absolute left-0 top-0 h-10 w-auto lg:pl-40"
+  />
 </Link>
 
           <div className="flex flex-row items-center gap-4 text-sm font-medium sm:gap-6 md:gap-12 md:text-md">
